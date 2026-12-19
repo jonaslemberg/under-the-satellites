@@ -262,27 +262,36 @@ function initLightbox() {
   stage.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 
-/** Live videos: links to YouTube that become an embedded (no-cookie) player when clicked. */
+/** Live videos: links to YouTube that become an embedded (no-cookie) player when clicked.
+ *  Nothing is loaded from YouTube before the click, except on iPhone and iPad: Safari there only starts a video
+ *  with sound on the first tap if the player was already loaded. So on those, each player is loaded under its
+ *  picture when the video scrolls into view, and the tap tells the waiting player to start. */
 function initVideos() {
-  document.querySelectorAll(".video[data-id]").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      const host = "https://www.youtube-nocookie.com";
-      const from = location.origin.startsWith("http") ? `&origin=${encodeURIComponent(location.origin)}` : "";
-      const frame = document.createElement("iframe");
-      frame.src = `${host}/embed/${link.dataset.id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${from}`;
-      frame.title = link.getAttribute("aria-label");
-      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.allowFullscreen = true;
-      const player = document.createElement("div");
-      player.className = "video is-playing";
-      player.append(frame);
-      link.replaceWith(player);
+  const host = "https://www.youtube-nocookie.com";
+  const from = location.origin.startsWith("http") ? `&origin=${encodeURIComponent(location.origin)}` : "";
+  const play = { event: "command", func: "playVideo", args: [], id: 1, channel: "widget" };
+  // An iPad may say it is a Mac, so check for a touch screen too.
+  const loadEarly = /^iP/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-      // Safari ignores autoplay=1 in a player that is made after the click and stops at YouTube's own play
-      // button. So also ask the player to start once it says it is ready (YouTube's postMessage commands).
-      const say = (message) => frame.contentWindow?.postMessage(JSON.stringify(message), host);
+  /** Put a YouTube player where the link is. With `waiting`, the link stays on top of it as the picture to tap.
+   *  Returns say() for sending the player a command, and ready, which resolves when the player can take one. */
+  const makePlayer = (link, waiting) => {
+    const frame = document.createElement("iframe");
+    frame.src = `${host}/embed/${link.dataset.id}?autoplay=${waiting ? 0 : 1}&rel=0&playsinline=1&enablejsapi=1${from}`;
+    frame.title = link.getAttribute("aria-label");
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    if (waiting) frame.tabIndex = -1;
+    const box = document.createElement("div");
+    box.className = waiting ? "video is-waiting" : "video is-playing";
+    link.replaceWith(box);
+    box.append(frame);
+    if (waiting) box.append(link);
+
+    // YouTube's player takes commands by postMessage once it has answered a "listening" call with "onReady".
+    const say = (message) => frame.contentWindow?.postMessage(JSON.stringify(message), host);
+    const ready = new Promise((resolve) => {
       let hello = 0, tries = 0;
       const stop = () => { clearInterval(hello); window.removeEventListener("message", onMessage); };
       const onMessage = (event) => {
@@ -290,16 +299,43 @@ function initVideos() {
         let data;
         try { data = JSON.parse(event.data); } catch { return; }
         if (data.event !== "onReady") return;
-        say({ event: "command", func: "playVideo", args: [] });
         stop();
+        resolve();
       };
       window.addEventListener("message", onMessage);
       frame.addEventListener("load", () => {
         hello = setInterval(() => {
           say({ event: "listening", id: 1, channel: "widget" });
-          if (++tries > 40) stop();   // give up after 10 seconds
+          if (++tries > 80) stop();   // give up after 20 seconds
         }, 250);
       }, { once: true });
+    });
+    return { box, frame, say, ready };
+  };
+
+  const waiting = new Map();   // link -> its player, loaded and waiting under the picture
+  const nearby = loadEarly && "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      nearby.unobserve(entry.target);
+      waiting.set(entry.target, makePlayer(entry.target, true));
+    });
+  }, { rootMargin: "200px 0px" }) : null;
+
+  document.querySelectorAll(".video[data-id]").forEach((link) => {
+    nearby?.observe(link);
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const early = waiting.get(link);
+      if (early) {            // the tap itself has to send the command, or Safari will not start the sound
+        early.box.className = "video is-playing";
+        early.frame.removeAttribute("tabindex");
+        link.remove();
+        early.say(play);
+      }
+      // Safari also ignores autoplay=1 in a player made after the click, so ask again once the player is ready.
+      const player = early || makePlayer(link, false);
+      player.ready.then(() => player.say(play));
     }, { once: true });
   });
 }

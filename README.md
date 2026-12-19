@@ -15,7 +15,8 @@ All pages are generated from one data file by one Python script, with no extra p
   the front page shows the next one.
 - **Press kit.** The build prints a one-sheet and a tech rider as PDF in all three languages.
 - **Fast and private.** Self-hosted fonts, WebP images with JPG fallback, a Content-Security-Policy,
-  and YouTube loads only when a visitor presses play.
+  and YouTube loads only when a visitor presses play (on iPhone and iPad a little earlier, when a video
+  scrolls into view, because Safari there needs that to start a video on the first tap).
 - **Works without JavaScript.** The script adds the mobile menu, the photo lightbox and the video player.
 
 ## Folders

@@ -45,4 +45,5 @@ images (so links show a picture on Facebook/WhatsApp), and a `sitemap.xml`. Then
 | `website/images/` | Web-sized images; originals live in `../photos/` |
 
 Privacy/security: the pages set a Content-Security-Policy; Spotify and YouTube are the only third parties, and
-YouTube only loads (via youtube-nocookie.com) when a visitor presses play.
+YouTube only loads (via youtube-nocookie.com) when a visitor presses play. The exception is iPhone and iPad:
+there a video's player loads when it scrolls into view, because Safari needs that to start it on the first tap.
