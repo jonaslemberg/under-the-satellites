@@ -1,0 +1,758 @@
+{
+  "site_url": "https://underthesatellites.com",
+  "band": "Under the Satellites",
+  "tagline": "Indie rock from Finland",
+  "description": "Under the Satellites is an indie rock band from Finland, mixing 90s grunge and psychedelic rock. Debut album Recollections (2017). Live videos, gigs, lyrics, press photos and booking.",
+  "links": {
+    "instagram": "https://www.instagram.com/underthesatellitesband/",
+    "facebook": "https://www.facebook.com/underthesatellites",
+    "youtube": "https://www.youtube.com/@underthesatellites",
+    "spotify_artist": "https://open.spotify.com/artist/2hmDTG6m7A7bgZ3zKczzTa",
+    "spotify_album": "https://open.spotify.com/album/6PW3CVBxogWbzsGuxsot7L",
+    "spotify_embed": "https://open.spotify.com/embed/artist/2hmDTG6m7A7bgZ3zKczzTa?utm_source=generator&theme=0",
+    "vegatoppen": "https://yle.fi/a/7-1273152"
+  },
+  "bio": {
+    "heading": "About the band",
+    "lead": "Under the Satellites is a four-piece indie rock band from Finland, mixing 90s grunge and psychedelic rock.",
+    "paragraphs": [
+      "The debut album <em>Recollections</em> came out in June 2017. Its songs were written over roughly ten years and collected along the way into one album, hence the name. What began as a solo project has since grown into a four-piece band.",
+      "The band’s name comes from the recording sessions for the debut album. It was recorded with producer Petteri Peltomäki in a cabin in Nuuksio in wintertime. Outside, the sky was magical, full of stars. “Under the stars” felt a bit too cliché, so the name became Under the Satellites. The songs are space-inspired too.",
+      "Today the band plays both electric and unplugged gigs. It has played at On the Rocks, Bar Loose, Lepakkomies, Playhouse, Art Café Feeniks and Käpygrilli in Helsinki, and at Grand, Kulttuurilaiva and Taste Day &amp; Night in Porvoo. In 2027 the band celebrates its 10-year anniversary with gigs and a live studio session."
+    ],
+    "quote": "",
+    "quote_source": "On the Rocks, Helsinki, gig announcement, 2026 (translated from Finnish)",
+    "influences": "Kingston Wall, Foo Fighters, Pink Floyd, Alice in Chains, Soundgarden, Graveyard, The Flaming Sideburns, Havana Blacks, The War on Drugs, Jonathan Wilson, The Paper Kites",
+    "photo": "images/band.jpg",
+    "photo_alt": "The four members of Under the Satellites on stage, black and white",
+    "photo_caption": "From left: Markus, Emilio, Jonas and Kim at Käpygrilli, Helsinki, 9 December 2026. Photo: Satu Alhojärvi."
+  },
+  "members": [
+    {
+      "name": "Jonas Lemberg",
+      "role": "Vocals & rhythm guitar",
+      "photo": "images/members/member-jonas.jpg",
+      "alt": "Jonas Lemberg singing and playing guitar"
+    },
+    {
+      "name": "Kim Lindström",
+      "role": "Lead guitar",
+      "photo": "images/members/member-kim.jpg",
+      "alt": "Kim Lindström playing lead guitar"
+    },
+    {
+      "name": "Markus Kankkonen",
+      "role": "Bass & backing vocals",
+      "photo": "images/members/member-markus.jpg",
+      "alt": "Markus Kankkonen playing bass"
+    },
+    {
+      "name": "Emilio Jones",
+      "role": "Drums",
+      "photo": "images/members/member-emilio.jpg",
+      "alt": "Emilio Jones playing drums"
+    }
+  ],
+  "album": {
+    "title": "Recollections",
+    "released": "2017-06-16",
+    "producer": "Petteri Peltomäki",
+    "blurb": "Produced by Petteri Peltomäki. Released on 16 June 2017, on CD and streaming.",
+    "radio_note": "",
+    "cover": "images/recollections-cover.jpg",
+    "tracks": [
+      [
+        "You Should Know",
+        "4:36"
+      ],
+      [
+        "Clear Blue Skies",
+        "4:53"
+      ],
+      [
+        "Hey Mama",
+        "5:12"
+      ],
+      [
+        "Hazy Lou",
+        "4:31"
+      ],
+      [
+        "When You're Free",
+        "5:30"
+      ],
+      [
+        "Hellrider",
+        "4:31"
+      ],
+      [
+        "Everything and All",
+        "5:02"
+      ],
+      [
+        "Live by the Sea",
+        "4:02"
+      ],
+      [
+        "Johnny the Waverider",
+        "3:29"
+      ],
+      [
+        "Looking Back",
+        "3:49"
+      ],
+      [
+        "Sun",
+        "5:13"
+      ]
+    ],
+    "cd": {
+      "price_eur": 20,
+      "text": "Buy the CD: 20 € including postage."
+    },
+    "catalog": "UTS001",
+    "personnel": [
+      [
+        "Lyrics & vocals",
+        "Jonas Lemberg"
+      ],
+      [
+        "Drums",
+        "Emilio Jones"
+      ],
+      [
+        "Bass",
+        "Markus Kankkonen"
+      ],
+      [
+        "Producer",
+        "Petteri Peltomäki"
+      ],
+      [
+        "Mix & master",
+        "Markus Suomela"
+      ],
+      [
+        "Graphics",
+        "Lauri Bremer"
+      ]
+    ],
+    "thanks": "Thanks to Svenska kulturfonden for sponsoring this project.",
+    "track_credits": {
+      "You Should Know": {
+        "isrc": "FILBG1700001",
+        "writers": "Lemberg, Peltomäki",
+        "guitar": "Jonas Lemberg, Petteri Peltomäki"
+      },
+      "Clear Blue Skies": {
+        "isrc": "FILBG1700002",
+        "writers": "Lemberg, Peltomäki",
+        "guitar": "Jonas Lemberg, Petteri Peltomäki"
+      },
+      "Hey Mama": {
+        "isrc": "FILBG1700003",
+        "writers": "Lemberg, Blomqvist, Karlsson, Peltomäki",
+        "guitar": "Jonas Lemberg, Jonas Blomqvist",
+        "synth": "Jonas Blomqvist"
+      },
+      "Hazy Lou": {
+        "isrc": "FILBG1700004",
+        "writers": "Lemberg, Peltomäki, Koivumäki",
+        "guitar": "Jonas Lemberg"
+      },
+      "When You're Free": {
+        "isrc": "FILBG1700005",
+        "writers": "Lemberg, Peltomäki, Blomqvist",
+        "guitar": "Jonas Lemberg, Jonas Blomqvist",
+        "synth": "Jonas Blomqvist"
+      },
+      "Hellrider": {
+        "isrc": "FILBG1700006",
+        "writers": "Lemberg, Blomqvist, Karlsson, Kankkonen, Peltomäki",
+        "guitar": "Jonas Lemberg, Petteri Peltomäki"
+      },
+      "Everything and All": {
+        "isrc": "FILBG1700007",
+        "writers": "Lemberg, Blomqvist, Karlsson, Peltomäki",
+        "guitar": "Jonas Lemberg, Daniel Österlund"
+      },
+      "Live by the Sea": {
+        "isrc": "FILBG1700008",
+        "writers": "Lemberg, Karlsson, Peltomäki",
+        "guitar": "Jonas Lemberg"
+      },
+      "Johnny the Waverider": {
+        "isrc": "FILBG1700009",
+        "writers": "Lemberg, Blomqvist, Karlsson, Peltomäki",
+        "guitar": "Jonas Lemberg, Petteri Peltomäki"
+      },
+      "Looking Back": {
+        "isrc": "FILBG1700010",
+        "writers": "Lemberg, Peltomäki",
+        "guitar": "Petteri Peltomäki"
+      },
+      "Sun": {
+        "isrc": "FILBG1700011",
+        "writers": "Lemberg, Peltomäki, Blomqvist",
+        "guitar": "Jonas Lemberg, Jonas Blomqvist"
+      }
+    }
+  },
+  "gigs": [
+    {
+      "date": "2026-12-09",
+      "venue": "Käpygrilli",
+      "city": "Helsinki",
+      "with": "with Ant Farmer and Square Table Nights",
+      "links": [
+        [
+          "Poster",
+          "images/poster-2026-12-09-kapygrilli.jpg"
+        ],
+        [
+          "Photos",
+          "#gallery"
+        ]
+      ]
+    },
+    {
+      "date": "2026-10-24",
+      "venue": "Art Café Feeniks",
+      "city": "Helsinki",
+      "with": "Unplugged, with Forward Folks",
+      "links": [
+        [
+          "Poster",
+          "images/poster-2026-10-24-feeniks.jpg"
+        ],
+        [
+          "Event",
+          "https://www.facebook.com/events/4608055622811936/"
+        ]
+      ]
+    },
+    {
+      "date": "2026-08-13",
+      "venue": "On the Rocks",
+      "city": "Helsinki",
+      "with": "with B.O.J.",
+      "links": [
+        [
+          "Poster",
+          "images/poster-2026-08-13-on-the-rocks.jpg"
+        ],
+        [
+          "Event",
+          "https://www.facebook.com/events/1025733013546586/"
+        ]
+      ]
+    },
+    {
+      "date": "2026-05-14",
+      "venue": "Lepakkomies",
+      "city": "Helsinki",
+      "with": "with PIMEE and B.O.J.",
+      "links": [
+        [
+          "Event",
+          "https://www.facebook.com/events/1284545893329303/"
+        ]
+      ]
+    },
+    {
+      "date": "2025-09-05",
+      "venue": "Kulttuurilaiva",
+      "city": "Porvoo",
+      "with": "with Nuuksio",
+      "links": [
+        [
+          "Poster",
+          "images/poster-2025-09-05-kulttuurilaiva.jpg"
+        ],
+        [
+          "Event",
+          "https://www.facebook.com/events/1447470406562963/"
+        ]
+      ]
+    },
+    {
+      "date": "2025-08-14",
+      "venue": "Bar Loose",
+      "city": "Helsinki",
+      "with": "Indie Night with B.O.J. and RASA",
+      "links": [
+        [
+          "Poster",
+          "images/poster-2025-08-14-bar-loose.jpg"
+        ],
+        [
+          "Event",
+          "https://barloose.com/en/live/under-the-satellites-b-o-j-rasa/"
+        ],
+        [
+          "Photos",
+          "#gallery"
+        ]
+      ]
+    },
+    {
+      "date": "2025-06-07",
+      "venue": "Taste Day & Night",
+      "city": "Porvoo",
+      "with": "Indie Night with B.O.J. and RASA",
+      "links": [
+        [
+          "Poster",
+          "images/poster-2025-06-07-taste.jpg"
+        ],
+        [
+          "Event",
+          "https://www.facebook.com/events/1369809397721433/"
+        ]
+      ]
+    },
+    {
+      "date": "2023-11-30",
+      "venue": "Playhouse",
+      "city": "Helsinki",
+      "with": "Orphan Waves EP release, with Iltatähti ja Lemmen-Johnny",
+      "links": [
+        [
+          "Event",
+          "https://www.facebook.com/events/1565758220835233/"
+        ]
+      ]
+    },
+    {
+      "date": "2023-05-31",
+      "venue": "Bar Loose",
+      "city": "Helsinki",
+      "with": "with Who Stole The Lipstick and Airi’s",
+      "links": [
+        [
+          "Event",
+          "https://barloose.com/en/live/airis-who-stole-the-lipstick-under-the-satellites/"
+        ]
+      ]
+    },
+    {
+      "date": "2022-10-08",
+      "venue": "Grand",
+      "city": "Porvoo",
+      "with": "Unplugged, with General Man",
+      "links": [
+        [
+          "Event",
+          "https://www.facebook.com/events/1289662428474242/"
+        ],
+        [
+          "Videos",
+          "#videos"
+        ]
+      ]
+    },
+    {
+      "date": "2026-03-14",
+      "venue": "Playhouse",
+      "city": "Helsinki",
+      "with": "with PIMEE and Skycry",
+      "links": [
+        [
+          "Event",
+          "https://www.facebook.com/events/910138631775625/"
+        ]
+      ]
+    },
+    {
+      "date": "2025-10-17",
+      "venue": "Playhouse",
+      "city": "Helsinki",
+      "with": "with PIMEE and Pleasant Flow",
+      "links": [
+        [
+          "Event",
+          "https://www.facebook.com/events/1156164003081378/"
+        ]
+      ]
+    }
+  ],
+  "videos": {
+    "heading": "Unplugged at Grand, Porvoo",
+    "intro": "Five songs from Recollections, played unplugged at Grand in Porvoo on 8 October 2022. Recorded by Atte Henriksson.",
+    "items": [
+      [
+        "OLc3unDC2h4",
+        "When You're Free"
+      ],
+      [
+        "slw6bOh2vUY",
+        "Everything and All"
+      ],
+      [
+        "ioskGDRnq9s",
+        "Sun"
+      ],
+      [
+        "LP4w8iyLtew",
+        "Hey Mama"
+      ],
+      [
+        "mW4Q39d7Thk",
+        "Johnny the Waverider"
+      ]
+    ]
+  },
+  "gallery": {
+    "music": {"file": "audio/hazy-lou.mp3", "title": "Hazy Lou"},
+    "heading": "Live photos",
+    "credits": "Photos by Jutta K and Aleksi Suomilammi (Bar Loose, 14 August 2025) and by Satu Alhojärvi (Käpygrilli, 9 December 2026).",
+    "items": [
+      [
+        "live-01",
+        "Aleksi Suomilammi",
+        "The whole band on stage",
+        1800,
+        1200
+      ],
+      [
+        "live-02",
+        "Jutta K",
+        "Jonas Lemberg singing",
+        1800,
+        1200
+      ],
+      [
+        "live-03",
+        "Aleksi Suomilammi",
+        "Markus Kankkonen on bass",
+        1200,
+        1800
+      ],
+      [
+        "live-04",
+        "Jutta K",
+        "Emilio Jones on drums",
+        1200,
+        1800
+      ],
+      [
+        "live-05",
+        "Jutta K",
+        "Kim Lindström on lead guitar",
+        1800,
+        1284
+      ],
+      [
+        "live-06",
+        "Aleksi Suomilammi",
+        "Jonas Lemberg singing and playing guitar",
+        1200,
+        1800
+      ],
+      [
+        "live-07",
+        "Jutta K",
+        "Markus Kankkonen on bass",
+        1800,
+        1200
+      ],
+      [
+        "live-08",
+        "Jutta K",
+        "Markus Kankkonen on bass under green light",
+        1200,
+        1800
+      ],
+      [
+        "live-09",
+        "Aleksi Suomilammi",
+        "Jonas Lemberg and Kim Lindström on stage",
+        1800,
+        1200
+      ],
+      [
+        "live-10",
+        "Jutta K",
+        "Emilio Jones on drums",
+        1800,
+        1200
+      ],
+      [
+        "live-11",
+        "Jutta K",
+        "Jonas Lemberg on guitar",
+        1800,
+        1200
+      ],
+      [
+        "live-13",
+        "Jutta K",
+        "Emilio Jones behind the drum kit",
+        1200,
+        1800
+      ],
+      [
+        "live-14",
+        "Jutta K",
+        "Kim Lindström and Jonas Lemberg playing guitar",
+        1800,
+        1200
+      ],
+      [
+        "live-15",
+        "Aleksi Suomilammi",
+        "Markus Kankkonen on bass",
+        1200,
+        1800
+      ],
+      [
+        "live-16",
+        "Jutta K",
+        "Jonas Lemberg singing",
+        1800,
+        1200
+      ],
+      [
+        "live-18",
+        "Aleksi Suomilammi",
+        "The whole band on stage",
+        1800,
+        1200
+      ],
+      [
+        "live-20",
+        "Jutta K",
+        "Jonas Lemberg and Kim Lindström on stage",
+        1800,
+        1168
+      ],
+      [
+        "kapy-01",
+        "Satu Alhojärvi",
+        "The whole band on stage",
+        1800,
+        1074,
+        "Käpygrilli"
+      ],
+      [
+        "kapy-02",
+        "Satu Alhojärvi",
+        "Jonas Lemberg singing and playing guitar",
+        1742,
+        1800,
+        "Käpygrilli"
+      ],
+      [
+        "kapy-03",
+        "Satu Alhojärvi",
+        "Markus Kankkonen on bass",
+        1800,
+        1728,
+        "Käpygrilli"
+      ],
+      [
+        "kapy-04",
+        "Satu Alhojärvi",
+        "Kim Lindström on lead guitar",
+        1800,
+        1514,
+        "Käpygrilli"
+      ],
+      [
+        "kapy-05",
+        "Satu Alhojärvi",
+        "The band on stage, seen from the audience",
+        1800,
+        1022,
+        "Käpygrilli"
+      ],
+      [
+        "kapy-06",
+        "Satu Alhojärvi",
+        "Markus Kankkonen and Jonas Lemberg singing",
+        1407,
+        1800,
+        "Käpygrilli"
+      ],
+      [
+        "kapy-07",
+        "Satu Alhojärvi",
+        "Markus Kankkonen on bass under green light",
+        1262,
+        1800,
+        "Käpygrilli"
+      ],
+      [
+        "kapy-08",
+        "Satu Alhojärvi",
+        "Kim Lindström in silhouette under green light",
+        1539,
+        1800,
+        "Käpygrilli"
+      ]
+    ],
+    "venues": {
+      "Bar Loose": {
+        "city": "Helsinki",
+        "date": "2025-08-14"
+      },
+      "Käpygrilli": {
+        "city": "Helsinki",
+        "date": "2026-12-09"
+      }
+    }
+  },
+  "title": "Under the Satellites – indie rock from Finland",
+  "press": {
+    "short_bio": "Under the Satellites is a four-piece indie rock band from Finland, mixing 90s grunge and psychedelic rock. Their debut album Recollections (2017) was produced by Petteri Peltomäki. They play both electric and unplugged sets, and in 2026 they played at Käpygrilli, On the Rocks, Lepakkomies, Playhouse and Art Café Feeniks in Helsinki. In 2027 the band celebrates its 10-year anniversary with gigs and a live studio session.",
+    "facts": [
+      [
+        "Line-up",
+        "Four-piece: vocals and rhythm guitar, lead guitar, bass and backing vocals, drums"
+      ],
+      [
+        "Based in",
+        "Helsinki and Porvoo, Finland"
+      ],
+      [
+        "Sound",
+        "Grunge and psychedelic rock"
+      ],
+      [
+        "Lyrics",
+        "English"
+      ],
+      [
+        "Formats",
+        "Electric or unplugged. Can bring own PA if needed"
+      ],
+      [
+        "Set length",
+        "Up to 60 minutes; 30 or 45 minute slots are fine too"
+      ],
+      [
+        "On stage",
+        "Own drums and amps (guitars miked, bass DI), happy to share backline. 2 vocal mics, floor monitors"
+      ]
+    ],
+    "photos_zip": "press/under-the-satellites-press-photos.zip",
+    "photos_zip_size": "46 MB",
+    "email": "booking@underthesatellites.com",
+    "phone": "+358405416201",
+    "phone_display": "+358 40 541 6201",
+    "contact_name": "Jonas Lemberg"
+  },
+  "hook": "",
+  "rider": {
+    "pdf": "press/under-the-satellites-tech-rider.pdf",
+    "summary": "4-piece rock band, played fully live: no backing tracks, click or playback. Set up to 60 minutes; 30 or 45 minute slots are fine too. The band brings its own drum kit and amps: the guitar amps need to be miked, the bass goes by DI. We are happy to share backline with other bands, and changeovers are fast. No in-ear monitors, so we need floor monitors. A mix per member is nice, but we are not picky and work with what the stage has. Unplugged gigs use the same setup, except the rhythm guitar is acoustic and the drums are played with rods. The band has its own PA if needed, but prefers the venue's PA.",
+    "band_brings": [
+      "Drum kit",
+      "2 guitar amps (miked, no direct out)",
+      "Bass amp",
+      "Guitars, bass, pedals, cables"
+    ],
+    "venue_provides": [
+      "PA and front-of-house engineer (preferred; the band can bring its own PA if needed)",
+      "Mics and stands as in the input list (guitar amps miked, bass by DI)",
+      "2 vocal mics with boom stands",
+      "Floor monitor wedges; a mix per member if possible, but fewer is fine (we don't use in-ear monitors)",
+      "230 V power at each amp position and at the drums"
+    ],
+    "inputs": [
+      [
+        "Kick",
+        "Kick drum mic",
+        ""
+      ],
+      [
+        "Snare",
+        "Dynamic mic",
+        ""
+      ],
+      [
+        "Hi-hat",
+        "Condenser",
+        "optional"
+      ],
+      [
+        "Rack tom 1",
+        "Dynamic / clip mic",
+        ""
+      ],
+      [
+        "Rack tom 2",
+        "Dynamic / clip mic",
+        ""
+      ],
+      [
+        "Floor tom 1",
+        "Dynamic / clip mic",
+        ""
+      ],
+      [
+        "Floor tom 2",
+        "Dynamic / clip mic",
+        ""
+      ],
+      [
+        "Overhead L",
+        "Condenser",
+        ""
+      ],
+      [
+        "Overhead R",
+        "Condenser",
+        ""
+      ],
+      [
+        "Bass amp",
+        "DI",
+        "Markus, stage right"
+      ],
+      [
+        "Lead guitar amp",
+        "Dynamic mic on cab",
+        "Kim, stage left"
+      ],
+      [
+        "Rhythm guitar amp",
+        "Dynamic mic on cab",
+        "Jonas, centre"
+      ],
+      [
+        "Lead vocal",
+        "Vocal mic, boom stand",
+        "Jonas, centre"
+      ],
+      [
+        "Backing vocal",
+        "Vocal mic, boom stand",
+        "Markus, stage right"
+      ]
+    ]
+  },
+  "song_notes": {},
+  "booking_note": "Under the Satellites celebrates 10 years in 2027. Now booking festivals and clubs in Finland and abroad.",
+  "venues": {
+    "On the Rocks": "https://www.rocks.fi/",
+    "Bar Loose": "https://barloose.com/",
+    "Kulttuurilaiva": "https://kulttuurilaiva.fi/",
+    "Grand": "https://grand.fi/",
+    "Käpygrilli": "https://www.kapygrilli.fi/",
+    "Art Café Feeniks": "https://www.viinikahvilafeeniks.fi/viinikahvila-feeniks",
+    "Lepakkomies": "https://www.lepis.fi/",
+    "Playhouse": "https://www.myhelsinki.fi/places/playhouse-bar/",
+    "Taste Day & Night": {
+      "en": "https://www.tasteravintolat.fi/taste-dayandnight-porvoo",
+      "fi": "https://www.tasteravintolat.fi/fi/taste-dayandnight-porvoo",
+      "sv": "https://www.tasteravintolat.fi/sv/taste-dayandnight-porvoo"
+    }
+  },
+  "members_photos": {
+    "music": {"file": "audio/you-should-know.mp3", "title": "You Should Know"},
+    "venue": "Bar Loose",
+    "city": "Helsinki",
+    "date": "2025-08-14"
+  }
+}

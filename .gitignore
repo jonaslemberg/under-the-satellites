@@ -1,0 +1,35 @@
+# This repo holds the website and what builds it.
+# The rest of the band folder stays on the computer only.
+/booking/
+/funding/
+/merch/
+/photos/
+/videos/
+/to do.md
+
+# Firebase deploy cache
+.firebase/
+
+# macOS
+.DS_Store
+
+# Working lyric files (song structure, chord charts) and notes that are not on the website
+/lyrics/arrangements/
+/lyrics/song-notes-not-on-the-website.md
+/lyrics/README.md
+
+# Safety net: never upload keys, passwords or local settings
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*service-account*
+*secret*
+.netrc
+.npmrc
+*.log
+firebase-debug.log*
+.claude/
