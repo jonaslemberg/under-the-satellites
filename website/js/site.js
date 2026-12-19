@@ -267,15 +267,39 @@ function initVideos() {
   document.querySelectorAll(".video[data-id]").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
+      const host = "https://www.youtube-nocookie.com";
+      const from = location.origin.startsWith("http") ? `&origin=${encodeURIComponent(location.origin)}` : "";
       const frame = document.createElement("iframe");
-      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.id}?autoplay=1&rel=0`;
+      frame.src = `${host}/embed/${link.dataset.id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${from}`;
       frame.title = link.getAttribute("aria-label");
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
       frame.allowFullscreen = true;
       const player = document.createElement("div");
       player.className = "video is-playing";
       player.append(frame);
       link.replaceWith(player);
+
+      // Safari ignores autoplay=1 in a player that is made after the click and stops at YouTube's own play
+      // button. So also ask the player to start once it says it is ready (YouTube's postMessage commands).
+      const say = (message) => frame.contentWindow?.postMessage(JSON.stringify(message), host);
+      let hello = 0, tries = 0;
+      const stop = () => { clearInterval(hello); window.removeEventListener("message", onMessage); };
+      const onMessage = (event) => {
+        if (event.source !== frame.contentWindow || event.origin !== host) return;
+        let data;
+        try { data = JSON.parse(event.data); } catch { return; }
+        if (data.event !== "onReady") return;
+        say({ event: "command", func: "playVideo", args: [] });
+        stop();
+      };
+      window.addEventListener("message", onMessage);
+      frame.addEventListener("load", () => {
+        hello = setInterval(() => {
+          say({ event: "listening", id: 1, channel: "widget" });
+          if (++tries > 40) stop();   // give up after 10 seconds
+        }, 250);
+      }, { once: true });
     }, { once: true });
   });
 }
