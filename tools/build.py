@@ -16,9 +16,12 @@ If a text has no translation yet, the build prints it and falls back to English.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import re
+import subprocess
+import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
@@ -75,8 +78,7 @@ def nice_date(iso: str) -> str:
 
 def asset_version(path: str) -> str:
     """Short content hash, so browsers fetch a changed stylesheet or script instead of a cached one."""
-    import hashlib
-    return hashlib.md5((SITE / path).read_bytes()).hexdigest()[:8]
+    return hashlib.md5((SITE / path).read_bytes(), usedforsecurity=False).hexdigest()[:8]
 
 
 def lang_dir(lang: str) -> str:
@@ -115,9 +117,8 @@ def head(title: str, description: str, page: str, image: str, extra: str = "") -
         seo = '\n  <meta name="robots" content="noindex">'
     elif base:
         seo = f'\n  <link rel="canonical" href="{esc(absolute(page, LANG))}">\n  <meta property="og:url" content="{esc(absolute(page, LANG))}">'
-        if page != "404.html":
-            seo += "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{esc(absolute(page, l))}">' for l in LANGS)
-            seo += f'\n  <link rel="alternate" hreflang="x-default" href="{esc(absolute(page, "en"))}">'
+        seo += "".join(f'\n  <link rel="alternate" hreflang="{l}" href="{esc(absolute(page, l))}">' for l in LANGS)
+        seo += f'\n  <link rel="alternate" hreflang="x-default" href="{esc(absolute(page, "en"))}">'
     image_url = f"{base}/{image}" if base else image
     return f"""<!DOCTYPE html>
 <html lang="{LANG}">
@@ -160,10 +161,10 @@ def header(page: str, current: str = "") -> str:
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{'#main' if on_home else 'index.html'}">{esc(DATA['band'])}</a>
-      <nav class="lang-switch" aria-label="{_('Language')}">{switch}</nav>
-      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{_('Open menu')}"
-              data-label-open="{_('Open menu')}" data-label-close="{_('Close menu')}">☰</button>
-      <nav class="nav" id="site-nav" aria-label="{_('Main')}">
+      <nav class="lang-switch" aria-label="{esc(_('Language'))}">{switch}</nav>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="{esc(_('Open menu'))}"
+              data-label-open="{esc(_('Open menu'))}" data-label-close="{esc(_('Close menu'))}">☰</button>
+      <nav class="nav" id="site-nav" aria-label="{esc(_('Main'))}">
 {chr(10).join(links)}
         <span class="lang-switch lang-switch--menu">{switch}</span>
       </nav>
@@ -322,7 +323,7 @@ def album_credits() -> str:
 
 def section_music() -> str:
     a = DATA["album"]
-    total = sum(int(t.split(":")[0]) * 60 + int(t.split(":")[1]) for _t, t in a["tracks"])
+    total = sum(int(length.split(":")[0]) * 60 + int(length.split(":")[1]) for _title, length in a["tracks"])
     rows = "\n".join(f'            <li><a href="lyrics.html#{slug(t)}">{esc(t)}</a><span class="time">{d}</span></li>'
                      for t, d in a["tracks"])
     radio_note = f'          <p class="note">{_(a["radio_note"])}</p>' if a.get("radio_note") else ""
@@ -543,8 +544,8 @@ def sound_button() -> str:
     m = next((x for x in songs if x), None)
     if not m:
         return ""
-    return (f'    <button class="sound" type="button" aria-pressed="false" aria-label="{_("Turn sound on")}" '
-            f'data-label-on="{_("Turn sound on")}" data-label-off="{_("Turn sound off")}">'
+    return (f'    <button class="sound" type="button" aria-pressed="false" aria-label="{esc(_("Turn sound on"))}" '
+            f'data-label-on="{esc(_("Turn sound on"))}" data-label-off="{esc(_("Turn sound off"))}">'
             '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/>'
             '<path class="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>'
             '<path class="cross" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>'
@@ -553,7 +554,7 @@ def sound_button() -> str:
 
 def lightbox() -> str:
     return f"""
-  <dialog class="lightbox" tabindex="-1" aria-label="{_('Photo viewer')}">
+  <dialog class="lightbox" tabindex="-1" aria-label="{esc(_('Photo viewer'))}">
     <figure class="stage">
       <div class="track">
         <img class="is-cur" alt="" draggable="false">
@@ -563,10 +564,10 @@ def lightbox() -> str:
       <figcaption></figcaption>
     </figure>
     <div class="bars" aria-hidden="true"></div>
-{sound_button()}    <button class="pause" type="button" aria-label="{_('Pause')}" data-label-pause="{_('Pause')}" data-label-play="{_('Play')}"></button>
-    <button class="close" type="button" aria-label="{_('Close')}">×</button>
-    <button class="prev" type="button" aria-label="{_('Previous photo')}">‹</button>
-    <button class="next" type="button" aria-label="{_('Next photo')}">›</button>
+{sound_button()}    <button class="pause" type="button" aria-label="{esc(_('Pause'))}" data-label-pause="{esc(_('Pause'))}" data-label-play="{esc(_('Play'))}"></button>
+    <button class="close" type="button" aria-label="{esc(_('Close'))}">×</button>
+    <button class="prev" type="button" aria-label="{esc(_('Previous photo'))}">‹</button>
+    <button class="next" type="button" aria-label="{esc(_('Next photo'))}">›</button>
   </dialog>
 """
 
@@ -603,7 +604,9 @@ def json_ld() -> str:
         data["telephone"] = DATA["press"]["phone"]
     if not data["event"]:
         del data["event"]
-    return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+    # "</" is written "<\/" (the same text to a JSON reader), so nothing in the data can end the script element early.
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f'\n  <script type="application/ld+json">{payload}</script>'
 
 
 def build_index() -> str:
@@ -818,7 +821,10 @@ def build_rider() -> str:
     R = DATA["rider"]
     rows = "\n".join(f"          <tr><td>{i}</td><td>{esc(_(src))}</td><td>{esc(_(mic))}</td><td>{esc(_(note))}</td></tr>"
                      for i, (src, mic, note) in enumerate(R["inputs"], 1))
-    li = lambda items: "\n".join(f"          <li>{esc(_(x))}</li>" for x in items)  # noqa: E731
+
+    def li(items: list[str]) -> str:
+        return "\n".join(f"          <li>{esc(_(x))}</li>" for x in items)
+
     return (head(_("Tech rider – {band}").format(band=DATA["band"]),
                  _("Tech rider, stage plot and input list for {band}.").format(band=DATA["band"]),
                  "rider.html", DATA["bio"]["photo"])
@@ -875,10 +881,15 @@ def build_rider() -> str:
 
 def build_llms_txt(base: str) -> str:
     """Plain-text summary for AI assistants (the llms.txt convention), built from the same data as the pages."""
-    import html as _html
     P, A, L, V = DATA["press"], DATA["album"], DATA["links"], DATA["videos"]
-    plain = lambda t: _html.unescape(re.sub(r"<[^>]+>", "", t))
-    u = lambda path: f"{base}/{path}" if base else path
+
+    def plain(text: str) -> str:
+        """The text without its HTML tags and entities."""
+        return html.unescape(re.sub(r"<[^>]+>", "", text))
+
+    def u(path: str) -> str:
+        return f"{base}/{path}" if base else path
+
     lines = [f"# {DATA['band']}", "", f"> {plain(DATA['bio']['lead'])}", "",
              plain(DATA["booking_note"]), "", "## Facts for bookers", ""]
     lines += [f"- {k}: {plain(v)}" for k, v in P["facts"]]
@@ -904,7 +915,6 @@ def build_llms_txt(base: str) -> str:
               f"- Also in Finnish ({u('fi/')}) and Swedish ({u('sv/')})",
               f"- Instagram: {L['instagram']}", f"- Facebook: {L['facebook']}", ""]
     return "\n".join(lines)
-
 
 
 def build_404() -> str:
@@ -937,7 +947,7 @@ def with_webp(page_html: str) -> str:
     return re.sub(r'<img src="(images/[^"]+\.jpg)"[^>]*>', wrap, page_html)
 
 
-def jpeg_size(path) -> tuple:
+def jpeg_size(path: Path) -> tuple[int, int]:
     """Width and height of a JPEG, read from its header (no image library needed)."""
     with open(path, "rb") as f:
         data = f.read()
@@ -955,7 +965,7 @@ def jpeg_size(path) -> tuple:
 
 def shot_sizes(page_html: str) -> str:
     """Tell the photo viewer how big each full photo is, so it can keep one steady frame for a whole set."""
-    def add(m):
+    def add(m: re.Match) -> str:
         w, h = jpeg_size(SITE / m.group(1))
         return m.group(0) + (f' data-w="{w}" data-h="{h}"' if w and h else "")
     return re.sub(r'<a class="shot" href="([^"]+\.jpe?g)"', add, page_html)
@@ -974,17 +984,18 @@ def write(page: str, content: str) -> None:
     (folder / page).write_text(relocate(with_webp(shot_sizes(content)), "" if LANG == "en" else "../"), encoding="utf-8")
 
 
-def print_pdf(page: str, out: str) -> None:
-    """Print a page to PDF with headless Google Chrome (skipped if Chrome isn't installed)."""
-    chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-    if not chrome.exists():
-        return
-    import subprocess
-    import tempfile
+CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")     # where Chrome lives on a Mac
+
+
+def print_pdf(page: str, out: str) -> bool:
+    """Print a page to PDF with headless Google Chrome. Returns False when the PDF was not made."""
+    if not CHROME.exists():
+        return False
     with tempfile.TemporaryDirectory() as profile:
-        subprocess.run([str(chrome), "--headless=new", "--disable-gpu", f"--user-data-dir={profile}",
-                        "--no-pdf-header-footer", "--virtual-time-budget=5000",
-                        f"--print-to-pdf={SITE / out}", (SITE / page).as_uri()], check=False, capture_output=True)
+        done = subprocess.run([str(CHROME), "--headless=new", "--disable-gpu", f"--user-data-dir={profile}",
+                               "--no-pdf-header-footer", "--virtual-time-budget=5000",
+                               f"--print-to-pdf={SITE / out}", (SITE / page).as_uri()], check=False, capture_output=True)
+    return done.returncode == 0
 
 
 def main() -> None:
@@ -1016,13 +1027,18 @@ def main() -> None:
                                           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8")
 
+    not_printed = []
     for LANG in LANGS:
-        print_pdf(f"{lang_dir(LANG)}press.html", pdf("one-sheet"))
-        print_pdf(f"{lang_dir(LANG)}rider.html", pdf("tech-rider"))
+        for page, kind in [("press.html", "one-sheet"), ("rider.html", "tech-rider")]:
+            if not print_pdf(f"{lang_dir(LANG)}{page}", pdf(kind)):
+                not_printed.append(pdf(kind))
     LANG = "en"
 
     print(f"Built {', '.join(pages)} in {', '.join(l + ('/' if l != 'en' else ' (root)') for l in LANGS)}; 404.html, robots.txt"
           + (", sitemap.xml" if base else "") + f" in {SITE}")
+    if not_printed:
+        reason = "Google Chrome printed nothing" if CHROME.exists() else f"Google Chrome was not found at {CHROME}"
+        print(f"\nPDFs not updated ({reason}): {', '.join(not_printed)}")
     for lang, texts in MISSING.items():
         print(f"\n{len(texts)} texts without a {lang} translation (shown in English):")
         for t in texts:

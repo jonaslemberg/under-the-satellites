@@ -18,11 +18,13 @@ The pages are generated from one data file, so the menu, footer and facts stay t
    - **Finnish and Swedish:** translations live in `tools/i18n.json`, keyed by the English text. If you change or add
      English text, the build lists what is missing a translation (those show in English until translated).
 2. Run: `python3 tools/build.py` (no extra packages needed).
-   It writes `index.html`, `lyrics.html`, `press.html`, `404.html`, `robots.txt` (and `sitemap.xml` once
-   `site_url` is set) and re-prints the one-sheet PDF `press/under-the-satellites-one-sheet.pdf` (needs Google Chrome).
+   It writes `index.html`, `lyrics.html`, `press.html` and `rider.html` in English, Finnish (`fi/`) and Swedish (`sv/`),
+   plus `404.html`, `robots.txt`, `llms.txt` (and `sitemap.xml` once `site_url` is set). It also re-prints the one-sheet
+   and tech rider PDFs in `press/` (needs Google Chrome on a Mac; the build says so if they were not updated).
 3. New or replaced photos in `website/images/`? Run `python3 tools/make_webp.py` (needs Pillow) so the
    faster WebP versions are made; the pages fall back to the JPGs otherwise.
-4. Upload `website/`.
+4. Run the tests: `npm test` (see the main [`README.md`](../README.md)).
+5. Upload `website/`.
 
 Hand edits to the generated `.html` files are overwritten by the next build, so change `site.json` instead.
 
@@ -40,6 +42,7 @@ images (so links show a picture on Facebook/WhatsApp), and a `sitemap.xml`. Then
 |---|---|
 | `website/css/style.css` | All styling, one file, sections numbered in the header comment |
 | `website/js/site.js` | Mobile menu, photo lightbox, click-to-load YouTube (site works without JS) |
+| `website/audio/` | The songs that play in the photo viewer when the visitor turns the sound on |
 | `website/fonts/` | Self-hosted fonts (no Google requests, GDPR-friendly) |
 | `website/press/` | Press photo zip and one-sheet PDF for bookers |
 | `website/images/` | Web-sized images; originals live in `../photos/` |

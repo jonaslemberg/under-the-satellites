@@ -1,0 +1,14 @@
+{
+  "name": "under-the-satellites-website",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Tests for the band website. The site itself needs none of this.",
+  "scripts": {
+    "test": "playwright test",
+    "test:phone": "playwright test --project=iphone",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

@@ -26,6 +26,7 @@ All pages are generated from one data file by one Python script, with no extra p
 | `website/` | The finished site, as it is served |
 | `tools/` | The build script and the site data: see [`tools/README.md`](tools/README.md) |
 | `lyrics/` | The lyrics to the 11 songs on *Recollections*, as shown on the lyrics page |
+| `tests/` | Tests that open the site as a phone, a tablet and a computer would |
 | `firebase.json` | Hosting settings (cache and security headers) |
 
 ## Build
@@ -35,6 +36,24 @@ python3 tools/build.py
 ```
 
 Needs Python 3 and nothing else. Google Chrome is used to print the PDFs.
+
+## Tests
+
+```
+npm install
+npx playwright install webkit chromium
+npm test
+```
+
+The first two lines are needed once. The tests open the site in `website/` on an iPhone, an iPad
+(both with Safari's engine) and a desktop browser, and check the menu, the photo viewer, the videos,
+every page in all three languages, and that no link or file is missing. Nothing is fetched from the
+internet: YouTube and Spotify are replaced by stand-ins. Run them after a build, before publishing.
+
+They need Node.js. The site itself still needs nothing but Python to build.
+
+The tests cannot tell whether a real iPhone starts a video with sound on the first tap. Check that
+on a phone after changing the video code in `website/js/site.js`.
 
 ## Rights
 

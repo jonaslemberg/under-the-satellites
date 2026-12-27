@@ -10,8 +10,16 @@
 # Firebase deploy cache
 .firebase/
 
+# Tests: installed packages and the reports from a test run
+node_modules/
+test-results/
+playwright-report/
+
 # macOS
 .DS_Store
+
+# Python
+__pycache__/
 
 # Working lyric files (song structure, chord charts) and notes that are not on the website
 /lyrics/arrangements/
